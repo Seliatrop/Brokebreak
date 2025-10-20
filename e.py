@@ -19,9 +19,11 @@ dt = 0
 brique_sound = pygame.mixer.Sound("asset/brique.wav")  # Change en .wav si disponible
 explosition_sound = pygame.mixer.Sound("asset/nuclear.wav")
 explosion = pygame.mixer.Sound("asset/explosion.wav")
+boing = pygame.mixer.Sound("asset/boing.wav")
+uwu_sound = pygame.mixer.Sound("asset/uwu.wav")
 
 # Charger et jouer la musique de fond en boucle
-pygame.mixer.music.load("asset/bgm.mp3")
+pygame.mixer.music.load("asset/bgm.wav")
 pygame.mixer.music.play(-1)  # -1 = boucle infinie
 
 # États du jeu
@@ -190,6 +192,7 @@ while running:
                 if brick.get("explosive"):
                     explosion.play(fade_ms=0)
                 else:
+                    to_remove = []
                     brique_sound.play(fade_ms=0)
                 # Ensuite, traite la suppression des briques
                 if brick.get("explosive"):
@@ -222,6 +225,7 @@ while running:
             ball_pos.y + ball_radius <= player_pos.y + player_height and
             ball_pos.x >= player_pos.x and 
             ball_pos.x <= player_pos.x + player_width):
+            boing.play(fade_ms=0)
             hit_pos = (ball_pos.x - player_pos.x) / player_width
             ball_velocity.x = (hit_pos - 0.5) * 2 * abs(ball_velocity.y)
             ball_velocity.y *= -1
@@ -232,6 +236,7 @@ while running:
                 ball_pos.y + ball_radius <= player2_pos.y + player_height and
                 ball_pos.x >= player2_pos.x and 
                 ball_pos.x <= player2_pos.x + player_width):
+                boing.play(fade_ms=0)
                 hit_pos = (ball_pos.x - player2_pos.x) / player_width
                 ball_velocity.x = (hit_pos - 0.5) * 2 * abs(ball_velocity.y)
                 ball_velocity.y *= -1
